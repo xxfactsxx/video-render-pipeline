@@ -1,5 +1,6 @@
 name: hakawati-sample
 on:
+  push:
   workflow_dispatch:
 jobs:
   render:
