@@ -1,8 +1,9 @@
 name: sample
 
-# Builds a short vertical video entirely inside the run: narration from a free
-# TTS voice, generated stills, camera motion, burned-in captions, synthesised
-# music bed. Publishes the MP4 as a release asset.
+# Builds a short vertical video inside the run: narration from a free TTS voice,
+# camera motion over supplied stills, burned-in captions, synthesised music bed,
+# encoded to MP4. The stills arrive as release assets and are deleted with the
+# tag once the video is built, so nothing of the owner's is stored in the repo.
 
 on:
   workflow_dispatch:
@@ -11,6 +12,8 @@ on:
         description: Sentences to render (0 = all)
         required: false
         default: '0'
+  push:
+    paths: ['sample/run.json']
 
 permissions:
   contents: write
@@ -28,19 +31,30 @@ jobs:
           fc-list | grep -ci arabic || true
       - name: Install python helpers
         run: pip install --quiet edge-tts gTTS
+      - name: Fetch the stills for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(python3 -c "import json;print(json.load(open('sample/run.json'))['stills_tag'])")
+          echo "stills_tag=$TAG"
+          mkdir -p stills
+          gh release download "$TAG" -D stills -R "$GITHUB_REPOSITORY"
+          ls -l stills | head -12
       - name: Build the sample
         run: |
           start=$(date +%s)
-          python3 sample/make_sample.py --limit "${{ inputs.limit }}" --out sample.mp4
+          python3 sample/make_sample.py --stills-dir stills --limit "${{ inputs.limit }}" --out sample.mp4
           end=$(date +%s)
           echo "build_seconds=$((end-start))"
           ls -l sample.mp4
           ffprobe -hide_banner -show_entries stream=codec_name,width,height -show_entries format=duration,size -of default=nw=1 sample.mp4
-      - name: Publish as a release asset
+      - name: Publish the video and drop the stills
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="sample-${{ github.run_number }}"
-          gh release create "$tag" sample.mp4 --title "Sample ${{ github.run_number }}" \
-            --notes "Rendered entirely on a GitHub Actions runner." \
-            || gh release upload "$tag" sample.mp4 --clobber
+          TAG=$(python3 -c "import json;print(json.load(open('sample/run.json'))['stills_tag'])")
+          out="sample-${{ github.run_number }}"
+          gh release create "$out" sample.mp4 --title "Sample ${{ github.run_number }}" \
+            --notes "Assembled, narrated and encoded on a GitHub Actions runner." \
+            || gh release upload "$out" sample.mp4 --clobber
+          gh release delete "$TAG" --yes --cleanup-tag || true

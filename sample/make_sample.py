@@ -100,6 +100,7 @@ def main():
     ap.add_argument("--out", default="sample.mp4")
     ap.add_argument("--work", default="/tmp/sample_build")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--stills-dir", default="")
     args = ap.parse_args()
 
     with open(args.script) as fh:
@@ -123,7 +124,14 @@ def main():
         length = dur(audio)
 
         image = os.path.join(args.work, f"i{i}.jpg")
-        still(item["image"], image, seed=100 + i)
+        if args.stills_dir:
+            supplied = sorted(f for f in os.listdir(args.stills_dir)
+                              if f.lower().endswith((".jpg", ".jpeg", ".png")))
+            if not supplied:
+                raise SystemExit("no stills in " + args.stills_dir)
+            shutil.copyfile(os.path.join(args.stills_dir, supplied[i % len(supplied)]), image)
+        else:
+            still(item["image"], image, seed=100 + i)
 
         clip_path = os.path.join(args.work, f"c{i}.mp4")
         clip(image, length, i, clip_path)
