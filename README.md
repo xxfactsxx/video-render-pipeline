@@ -40,6 +40,7 @@ python3 render.py --selftest --out selftest.mp4   # no assets needed
 
 On GitHub:
 
+- the workflow installs ffmpeg with apt first: the standard runner image does not ship it, which the first test run proved.
 - every push to `main` runs `selftest`, which renders 3 seconds of colour plus a
   tone and uploads it as an artifact. That proves the runner and ffmpeg work.
 - Actions -> render -> Run workflow takes a manifest path and uploads `out.mp4`

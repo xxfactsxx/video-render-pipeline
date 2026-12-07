@@ -26,9 +26,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: ffmpeg on this runner
-        run: ffmpeg -hide_banner -version | head -2
+      - uses: actions/checkout@v5
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -hide_banner -version | head -2
       - name: Render a 3 second test clip
         run: python3 render.py --selftest --out selftest.mp4
       - name: Upload the test clip
@@ -43,9 +46,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - name: ffmpeg on this runner
-        run: ffmpeg -hide_banner -version | head -2
+      - uses: actions/checkout@v5
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -hide_banner -version | head -2
       - name: Render the manifest
         run: python3 render.py --manifest "${{ inputs.manifest }}" --out out.mp4
       - name: Report what came out
