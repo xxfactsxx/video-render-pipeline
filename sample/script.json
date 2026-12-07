@@ -1,0 +1,30 @@
+{
+  "voice": "ar-EG-SalmaNeural",
+  "style": "قناة وعي - Egyptian Arabic awareness short",
+  "sentences": [
+    {
+      "text": "لو حسيت إنك بتتعب من غير مجهود، المشكلة مش في طاقتك.",
+      "image": "cinematic dark photograph of a nearly empty battery glowing faintly on a desk, moody blue light, shallow depth of field, no text, no people"
+    },
+    {
+      "text": "المخ بيفضل شغال طول اليوم على قرارات صغيرة.",
+      "image": "abstract cinematic image of dozens of faint glowing threads crossing in darkness, deep blue and amber, no text, no people"
+    },
+    {
+      "text": "وكل قرار بياخد من نفس البطارية.",
+      "image": "close up of a dim light bulb dimming, dark moody background, warm highlight, cinematic, no text, no people"
+    },
+    {
+      "text": "عشان كده آخر اليوم مش قادر تختار حتى وجبتك.",
+      "image": "a single plate on a dark wooden table lit by one warm lamp, empty chair, cinematic still life, no text, no people"
+    },
+    {
+      "text": "قلل القرارات المهمة الصبح، وسيب فراغات لنفسك.",
+      "image": "calm morning light through a window on an empty desk with a closed notebook, dust in the light, cinematic, no text, no people"
+    },
+    {
+      "text": "الراحة مش كسل، دي صيانة.",
+      "image": "quiet dark room with a single soft lamp and a made bed, peaceful, cinematic, no text, no people"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: sample
+
+# Builds a short vertical video entirely inside the run: narration from a free
+# TTS voice, generated stills, camera motion, burned-in captions, synthesised
+# music bed. Publishes the MP4 as a release asset.
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Sentences to render (0 = all)
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install ffmpeg and an Arabic font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          fc-list | grep -ci arabic || true
+      - name: Install python helpers
+        run: pip install --quiet edge-tts gTTS
+      - name: Build the sample
+        run: |
+          start=$(date +%s)
+          python3 sample/make_sample.py --limit "${{ inputs.limit }}" --out sample.mp4
+          end=$(date +%s)
+          echo "build_seconds=$((end-start))"
+          ls -l sample.mp4
+          ffprobe -hide_banner -show_entries stream=codec_name,width,height -show_entries format=duration,size -of default=nw=1 sample.mp4
+      - name: Publish as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="sample-${{ github.run_number }}"
+          gh release create "$tag" sample.mp4 --title "Sample ${{ github.run_number }}" \
+            --notes "Rendered entirely on a GitHub Actions runner." \
+            || gh release upload "$tag" sample.mp4 --clobber
