@@ -1,0 +1,47 @@
+name: bench
+
+# Times a full-length synthetic render on a standard runner. No real content:
+# the images and the audio track are generated inside the run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes of video to render
+        required: true
+        default: '13'
+      images:
+        description: Number of still images
+        required: true
+        default: '40'
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Runner shape
+        run: nproc && free -g | head -2 && ffmpeg -hide_banner -version | head -1
+      - name: Generate synthetic assets
+        run: python3 bench_assets.py --minutes "${{ inputs.minutes }}" --images "${{ inputs.images }}" --out assets
+      - name: Render
+        run: |
+          start=$(date +%s)
+          python3 render.py --manifest assets/manifest.json --out out.mp4
+          end=$(date +%s)
+          echo "render_seconds=$((end-start))"
+          ffprobe -hide_banner -show_entries format=duration,size -of default=nw=1 out.mp4
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench
+          path: out.mp4
+          if-no-files-found: error
