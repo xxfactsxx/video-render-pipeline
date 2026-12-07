@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio": "assets/narration.mp3",
+  "captions": "assets/subs.srt",
+  "loudnorm": true,
+  "images": [
+    {"file": "assets/001.png", "duration": 4.0, "zoom": true},
+    {"file": "assets/002.png", "duration": 5.5},
+    {"file": "assets/003.png", "duration": 4.5, "zoom": true}
+  ]
+}

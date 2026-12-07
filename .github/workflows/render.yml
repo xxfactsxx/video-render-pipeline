@@ -1,0 +1,60 @@
+name: render
+
+# Two jobs:
+#   selftest - runs on every push. Renders 3 seconds of colour plus a tone from
+#              nothing, so a broken runner or a missing ffmpeg shows up at once.
+#   render   - manual only. Renders the manifest you name and uploads the MP4.
+#
+# Standard GitHub-hosted runners are free for public repositories.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Path to the manifest JSON inside this repo
+        required: true
+        default: manifest.example.json
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg on this runner
+        run: ffmpeg -hide_banner -version | head -2
+      - name: Render a 3 second test clip
+        run: python3 render.py --selftest --out selftest.mp4
+      - name: Upload the test clip
+        uses: actions/upload-artifact@v4
+        with:
+          name: selftest
+          path: selftest.mp4
+          if-no-files-found: error
+
+  render:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg on this runner
+        run: ffmpeg -hide_banner -version | head -2
+      - name: Render the manifest
+        run: python3 render.py --manifest "${{ inputs.manifest }}" --out out.mp4
+      - name: Report what came out
+        run: |
+          ls -l out.mp4
+          ffprobe -hide_banner -show_entries format=duration,size -of default=nw=1 out.mp4
+      - name: Upload the video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out.mp4
+          if-no-files-found: error
