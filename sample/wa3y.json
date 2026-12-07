@@ -1,0 +1,106 @@
+{
+ "scene": "room",
+ "voice": "ar-EG-ShakirNeural",
+ "music": "calm",
+ "actors": {
+  "ali": {
+   "x": 0.5,
+   "face": 1,
+   "accessory": "hair"
+  }
+ },
+ "beats": [
+  {
+   "say": "كل يوم بتقول: بكرة هعمل كل حاجة.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "talk",
+     "expr": "neutral"
+    }
+   },
+   "fx": "zzz",
+   "camera": {
+    "zoom": 1.15
+   }
+  },
+  {
+   "say": "وبكرة تيجي، وتعمل نفس الحكاية.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "shrug",
+     "expr": "smug"
+    }
+   },
+   "camera": {
+    "zoom": 1.25
+   }
+  },
+  {
+   "say": "المشكلة مش في الوقت. المشكلة إنك مستني إحساس جاهز.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "point",
+     "expr": "think"
+    }
+   },
+   "camera": {
+    "zoom": 1.3
+   }
+  },
+  {
+   "say": "الجاهز مش بييجي قبل الشغل. الجاهز بييجي بعد أول عشر دقايق.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "talk",
+     "expr": "happy"
+    }
+   },
+   "fx": "sparkle"
+  },
+  {
+   "say": "ابدأ بخمس دقايق بس. خمس دقايق مش هتموت.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "point",
+     "expr": "neutral"
+    }
+   },
+   "sfx": [
+    "ding"
+   ],
+   "camera": {
+    "zoom": 1.35
+   }
+  },
+  {
+   "say": "اللي بتبدأه وحش، أحسن من اللي مش بتبدأه خالص.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "talk",
+     "expr": "happy"
+    }
+   },
+   "fx": "coins"
+  },
+  {
+   "say": "قوم اعمل حاجة واحدة صغيرة دلوقتي. دلوقتي، مش بكرة.",
+   "who": "ali",
+   "actors": {
+    "ali": {
+     "pose": "cheer",
+     "expr": "happy"
+    }
+   },
+   "fx": "sparkle",
+   "sfx": [
+    "tada"
+   ]
+  }
+ ]
+}

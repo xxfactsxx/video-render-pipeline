@@ -1,0 +1,24 @@
+name: hakawati-sample
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg, cairo and fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-noto-core fonts-dejavu-core
+      - name: Install hakawati-sd (MIT, not our code)
+        run: |
+          python -m pip install --quiet pycairo pillow numpy edge-tts
+          git clone --depth 1 https://github.com/Lym601526/hakawati-sd
+      - name: Render the short
+        run: |
+          cd hakawati-sd
+          python -m hakawati render ../sample/wa3y.json -o out.mp4
+          ls -la out.mp4
+          nproc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wa3y-short
+          path: hakawati-sd/out.mp4
